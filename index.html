@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Para Manuelle ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: radial-gradient(circle, #1a0005, #000);
+  color: white;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+/* título */
+h1 {
+  margin-top: 30px;
+  font-size: 32px;
+  color: #ff4e88;
+}
+
+/* foto */
+.foto {
+  width: 90%;
+  max-width: 400px;
+  border-radius: 15px;
+  margin: 20px auto;
+  display: block;
+  box-shadow: 0 0 30px rgba(255,0,80,0.6);
+  transition: 0.5s;
+}
+
+.foto:hover {
+  transform: scale(1.05);
+}
+
+/* botões */
+button {
+  padding: 12px 25px;
+  margin: 10px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+#sim {
+  background: linear-gradient(45deg, #ff4e88, #ff1e56);
+  color: white;
+}
+
+#nao {
+  background: transparent;
+  border: 1px solid #fff;
+  color: white;
+  position: absolute;
+}
+
+/* mensagem */
+#final {
+  display: none;
+  margin-top: 20px;
+  font-size: 20px;
+  animation: aparecer 1s ease;
+}
+
+@keyframes aparecer {
+  from {opacity: 0; transform: translateY(20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+/* corações */
+.coracao {
+  position: fixed;
+  color: #ff4e88;
+  animation: subir 5s linear infinite;
+}
+
+@keyframes subir {
+  from { transform: translateY(100vh); }
+  to { transform: translateY(-10vh); }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Para Manuelle ❤️</h1>
+
+<p>Desde 01/01/2026 você mudou tudo na minha vida 💖</p>
+
+<!-- FOTO -->
+<img class="foto" src="https://i.ibb.co/5gqNNpsy/IMG-2634.jpg">
+
+<h2>Você me ama? 😳</h2>
+
+<button id="sim">Sim ❤️</button>
+<button id="nao">Não 😢</button>
+
+<div id="final">
+  Eu sabia 😍<br><br>
+  Eu te amo mais do que palavras conseguem explicar ❤️
+</div>
+
+<script>
+const nao = document.getElementById("nao");
+const sim = document.getElementById("sim");
+const final = document.getElementById("final");
+
+/* botão foge */
+function fugir() {
+  nao.style.left = Math.random() * 80 + "%";
+  nao.style.top = Math.random() * 80 + "%";
+}
+
+nao.addEventListener("mouseover", fugir);
+nao.addEventListener("touchstart", fugir);
+
+/* sim */
+sim.onclick = () => {
+  final.style.display = "block";
+  coracoes();
+};
+
+/* corações */
+function coracoes() {
+  setInterval(() => {
+    const c = document.createElement("div");
+    c.className = "coracao";
+    c.innerHTML = "❤️";
+    c.style.left = Math.random() * 100 + "%";
+    document.body.appendChild(c);
+
+    setTimeout(() => c.remove(), 5000);
+  }, 300);
+}
+</script>
+
+</body>
+</html>
